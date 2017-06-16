@@ -6,18 +6,6 @@
 
 # Components
 
-
-
-
-## Reusable TimeWalk Assets
-Various OpenSource Unity assets that can be used within locations, typically as part of a asset bundle.
-
-## Locations
-
-## TimeWalk Website
-TODO
-
-
 ## TimeWalk Platform
 
 The Unity based virtual world project and runtime. Provides common infrastructure and game mechanics such as the TimeWalk character (first-person view), HUD assets, location navigation (eventually), etc.
@@ -81,18 +69,20 @@ Curated third-party asset bundles appropriate for certain time periods (assets t
 - Ex. mill-valley-ca
 - Location project repo
  - Scenes, assets, asset references required for a given location
-assets-<asset bundle name>
-One or more assets published as asset bundle via CI.
-Worst case we will need to do this manually in editor!
-Could be checked in directly or curated list of assets that are aggregated and published as asset bundle.
-timewalk-builder
-(Only needed if we use external CI service)
-Docker build image containing dependencies for:
-Creating asset bundles from one or more assets
-“Compiling” third-party assets into asset bundles (as specified in configuration)
-Running automated tests
-Publishing asset bundles to S3
-Will likely require Unity3d dependency and license file somehow
-Not clear if cloud build will support the use case.
-timewalk-site
+## assets-<asset bundle name>
+- One or more assets published as asset bundle via CI.
+- Worst case we will need to do this manually in editor!
+- Could be checked in directly or curated list of assets that are aggregated and published as asset bundle.
+
+## timewalk-builder
+- (Only needed if we use external CI service)
+- Docker build image containing dependencies for:
+  - Creating asset bundles from one or more assets
+  - “Compiling” third-party assets into asset bundles (as specified in configuration)
+  - Running automated tests
+  - Publishing asset bundles to S3
+- Will likely require Unity3d dependency and license file somehow
+- Not clear if cloud build will support the use case.
+
+## timewalk-site
 Or could just stick with square space for now…
