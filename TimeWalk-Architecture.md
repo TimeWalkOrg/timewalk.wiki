@@ -9,35 +9,37 @@
 ## TimeWalk Platform
 
 The Unity based virtual world project and runtime. Provides common infrastructure and game mechanics such as the TimeWalk character (first-person view), HUD assets, location navigation (eventually), etc.
-distributed to end users
-Built and maintained by TimeWalk core
-Multiple platform support
-Streamed asset dependencies
-Locations and their asset dependencies are streamed
-Platform systems and assets might also be streamed
-Remote configuration driven, including available locations
+
+- Distributed to end users
+- Built and maintained by TimeWalk core
+- Support for multiple platform targets
+- Streamed asset dependencies
+- Locations and their asset dependencies are streamed
+- Platform systems and assets might also be streamed
+- Remote configuration driven, including available locations
+
 Components
-Main Title Screen
-HUD
-Location navigation and loading
-Atmosphere/regional weather/time of day
+- Main Title Screen
+- HUD
+- Location navigation and loading
+- Atmosphere/regional weather/time of day
 
 ## TimeWalk Locations
 
 Location specific Unity scene(s) containing references to all of the assets needed to power the experience. 
 
-Managed by regional TimeWalk communities
-Built and distributed as versioned asset bundle, downloaded and cached by platform
-Components 
-Point in time scenes
-Local weather
-Terrain
-Street/landscape features
-Buildings
-May be streamed as individual asset bundles or as a group
-Might include multimedia
-Location Multimedia
-Images, Videos, research reports, oral histories
+- Managed by regional TimeWalk communities
+- Built and distributed as versioned asset bundle, downloaded and cached by platform
+- Components 
+-   Point in time scenes
+-   Local weather
+-   Terrain
+-   Street/landscape features
+-   Buildings
+-   May be streamed as individual asset bundles or as a group
+-   Might include multimedia
+-   Location Multimedia
+-   Images, Videos, research reports, oral histories
 
 ## TimeWalk Assets
 
