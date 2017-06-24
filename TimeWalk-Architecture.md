@@ -56,22 +56,17 @@ Third-party asset bundles can be used within locations/scenes, but are not part 
 
 Curated third-party asset bundles appropriate for certain time periods (assets themselves are not checked in).
  
- 
- 
- 
- 
 # TimeWalk Repos
  
 ## timewalk
 - Platform project repo
 - CI builds will create release candidates for distribution
 - Issue tracker for TimeWalk as a whole
-## <location name>
-- Or consider location-<name>
+## location-_[location name]_
 - Ex. mill-valley-ca
 - Location project repo
- - Scenes, assets, asset references required for a given location
-## assets-<asset bundle name>
+-   Scenes, assets, asset references required for a given location
+## assets-_[asset bundle name]_
 - One or more assets published as asset bundle via CI.
 - Worst case we will need to do this manually in editor!
 - Could be checked in directly or curated list of assets that are aggregated and published as asset bundle.
@@ -79,10 +74,10 @@ Curated third-party asset bundles appropriate for certain time periods (assets t
 ## timewalk-builder
 - (Only needed if we use external CI service)
 - Docker build image containing dependencies for:
-  - Creating asset bundles from one or more assets
-  - “Compiling” third-party assets into asset bundles (as specified in configuration)
-  - Running automated tests
-  - Publishing asset bundles to S3
+-   Creating asset bundles from one or more assets
+-   “Compiling” third-party assets into asset bundles (as specified in configuration)
+-   Running automated tests
+-   Publishing asset bundles to S3
 - Will likely require Unity3d dependency and license file somehow
 - Not clear if cloud build will support the use case.
 
