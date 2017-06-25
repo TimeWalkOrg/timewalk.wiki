@@ -19,12 +19,12 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 
 # Initial Requirements
 * Should be easy to use locally but also compatible with Unity Cloud build which doesn't support arbitrary runtime dependencies.
-** Eliminates existing solutions that need a non-Unity runtime like [NPM](https://www.reddit.com/r/Unity3D/comments/409ymg/need_a_real_package_manager_for_unity_try_npm/), [Projeny](https://github.com/modesttree/projeny), and [packman] (https://github.com/appetizermonster/unity-packman). 
-** Cloud Build is needed for both the platform build, but also all AssetBundle builds. It should be possible to support a manual publish step, but the project will be more maintainable with automated CI pipelines/deployments.
+*  Eliminates existing solutions that need a non-Unity runtime like [NPM](https://www.reddit.com/r/Unity3D/comments/409ymg/need_a_real_package_manager_for_unity_try_npm/), [Projeny](https://github.com/modesttree/projeny), and [packman] (https://github.com/appetizermonster/unity-packman). 
+*  Cloud Build is needed for both the platform build, but also all AssetBundle builds. It should be possible to support a manual publish step, but the project will be more maintainable with automated CI pipelines/deployments.
 * Should be driven by configuration that is checked into source so dependency changes are easily tracked.
 # Nice to have
 * Support for dynamic asset loading 
-** TimeWalk will target desktop deployments initially so dynamic loading isn't as important.
+*  TimeWalk will target desktop deployments initially so dynamic loading isn't as important.
 * Should have basic support for AssetBundle versions, but likely this can be managed by convention by, say, including versions in the published AssetBundle name.
 * Surface the external bundles in the editor somehow (so users don't have to find and navigate to config file), maybe allow the user to modify the config from editor.
 * Integration with S3/CloudFront.
