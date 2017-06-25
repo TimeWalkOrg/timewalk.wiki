@@ -1,6 +1,6 @@
 # Overview
 
-[AssetBundles](https://docs.unity3d.com/Manual/AssetBundlesIntro.html) are packages of Unity assets (models, textures, scripts, etc) that are portable between projects (ie. built/exported from one project and imported into another). Bundles can be imported within the editor or even [downloaded dynamically via script](https://docs.unity3d.com/500/Documentation/Manual/DownloadingAssetBundles.html).
+[AssetBundles](https://docs.unity3d.com/Manual/AssetBundlesIntro.html) are packages of Unity assets (models, textures, scripts, etc) that are portable between projects (ie. built/exported from one project and imported into another). Bundles can be imported within the editor, at build time, or even [downloaded dynamically via script](https://docs.unity3d.com/500/Documentation/Manual/DownloadingAssetBundles.html).
 
 # AssetBundle Pros
 1. AssetBundles provide a mechanism for supporting parallel development of the platform, locations, and models.
@@ -15,3 +15,7 @@ AssetBundles add significant complexities to the runtime since bundles need to b
 Further, any AssetBundles loaded at runtime need to be publicly accessible, which adds additional complexity and (minor) cost to the deployment.
 
 ## Workflow Complexity
+
+# Links
+
+https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
