@@ -22,6 +22,7 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
   * Eliminates existing solutions that need a non-Unity runtime like [NPM](https://www.reddit.com/r/Unity3D/comments/409ymg/need_a_real_package_manager_for_unity_try_npm/), [Projeny](https://github.com/modesttree/projeny), and [packman] (https://github.com/appetizermonster/unity-packman). 
   * Cloud Build is needed for both the platform build, but also all AssetBundle builds. It should be possible to support a manual publish step, but the project will be more maintainable with automated CI pipelines/deployments.
 * Should be driven by configuration that is checked into source so dependency changes are easily tracked.
+
 # Nice to have
 * Support for dynamic asset loading 
   * TimeWalk will target desktop deployments initially so dynamic loading isn't as important.
@@ -30,8 +31,10 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 * Integration with S3/CloudFront.
 
 # Proposal
-* AssetBundleManager - Unity Editor script to read a bundle config file, and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
+* External Asset Manager (EAM) - Unity Editor script to read a bundle config file, and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
 * Editor scripts can be run from the UI as well as the command line, but more importantly they can easily integrate with Unity Cloud builds (see [PostProcessBuildAttribute](https://docs.unity3d.com/ScriptReference/Callbacks.PostProcessBuildAttribute.html) or [IPreprocessBuild](https://docs.unity3d.com/ScriptReference/Build.IPreprocessBuild.html)). 
+* The EAM doesn't specify how AssetBundles are built or hosted, but it is easy to configure Cloud Build to build asset bundles in addition to the player. AssetBundles should curated with the editor however. 
+* Consider leveraging the [AssetBundles Manager](https://docs.unity3d.com/Manual/AssetBundles-Manager.html), which makes it easier to work with AssetBundles from the editor.
 
 # Links
 https://unity3d.com/learn/tutorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
