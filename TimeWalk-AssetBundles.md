@@ -15,7 +15,21 @@ AssetBundles add significant complexities to the runtime since bundles need to b
 Further, any AssetBundles loaded at runtime need to be publicly accessible, which adds additional complexity and (minor) cost to the deployment.
 
 ## Workflow Complexity
+While independent development is easier with AssetBundles, coordinating changes across layers will be more challenging (will require asset bundle export/import). Further, since AssetBundles are external in the sense that the source repo is a different project, no changes should be made locally to bundles as they will be lost when the bundle is updated. This is problem common to many package managers, such as NPM.
 
+# Initial Requirements
+* Should be easy to use locally but also compatible with Unity Cloud build which doesn't support arbitrary runtime dependencies.
+** Eliminates existing solutions that need a non-Unity runtime like [NPM](https://www.reddit.com/r/Unity3D/comments/409ymg/need_a_real_package_manager_for_unity_try_npm/), [Projeny](https://github.com/modesttree/projeny), and [packman] (https://github.com/appetizermonster/unity-packman). 
+** Cloud Build is needed for both the platform build, but also all AssetBundle builds. It should be possible to support a manual publish step, but the project will be more maintainable if projects have automated CI pipelines/deployments.
+* Should be driven by configuration that is checked into source so dependency changes are easily tracked.
+# Nice to have
+* Should have basic support for AssetBundle versions, but likely this can be managed by convention by, say, including versions in the published AssetBundle name.
+* Surface the external bundles in the editor somehow (so users don't have to find and navigate to config file), maybe allow the user to modify the config from editor.
+* Integration with S3/CloudFront?
+
+# Proposal
+* AssetBundleManager - Unity Editor script to read a bundle config file, and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
+* Editor scripts can be run from the UI as well as the command line, but more importantly they can easily integrate with the Unity Cloud builds with the [PostProcessBuildAttribute](https://docs.unity3d.com/ScriptReference/Callbacks.PostProcessBuildAttribute.html). 
 # Links
 
 https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
