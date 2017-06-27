@@ -58,14 +58,15 @@ Checked in configuration file (in project root directory) used for specifying th
 Example:
 
     {
-      "version": "1.0.0",
+      "version": 1,
       "dependencies": {
-        "mill-valley-trees": "http://s3.amazonaws.com/timewalkorg/mill-valley-trees-2.1.0.zip"
+        "mill-valley-trees": "http://s3.amazonaws.com/timewalkorg/mill-valley-trees-v3.zip"
       }
     }
 
 # Links
 
+* https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.GetAssetBundle.html
 * http://evanxmerz.com/?p=190
 * http://minhhh.github.io/posts/unity-asset-bundle
 * https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
