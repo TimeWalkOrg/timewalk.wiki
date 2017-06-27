@@ -65,7 +65,8 @@ Example:
     }
 
 # Links
-http://evanxmerz.com/?p=190
-http://minhhh.github.io/posts/unity-asset-bundle
-https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
-https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
+
+* http://evanxmerz.com/?p=190
+* http://minhhh.github.io/posts/unity-asset-bundle
+* https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
+* https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
