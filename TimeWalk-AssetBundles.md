@@ -30,7 +30,7 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 * Surface the external bundles in the editor somehow (so users don't have to find and navigate to config file), maybe allow the user to modify the config from editor.
 * Integration with S3/CloudFront.
 
-# Proposal
+# Proposal - External Asset Manager
 * External Asset Manager (EAM) - Unity Editor script to read a bundle config file (probably [JSON-based](https://docs.unity3d.com/Manual/JSONSerialization.html), and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
 * Editor scripts can be run from the UI as well as the command line, but more importantly they can easily integrate with Unity Cloud builds (see [PostProcessBuildAttribute](https://docs.unity3d.com/ScriptReference/Callbacks.PostProcessBuildAttribute.html) or [IPreprocessBuild](https://docs.unity3d.com/ScriptReference/Build.IPreprocessBuild.html)). 
 * The EAM doesn't specify how AssetBundles are built or hosted, but it is easy to configure Cloud Build to build asset bundles in addition to the player. AssetBundles should curated with the editor however. 
@@ -38,6 +38,31 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
   * All dependent projects will need to update their config files when a new AssetBundle version is published. This could turn into a challenging bookkeeping exercise with a large dependency graph. Further, it is a manual process to create the share link for each asset bundle version once they are built. Cloud Builds do have an API so this might be automatable.
 * Consider leveraging the [AssetBundles Manager](https://docs.unity3d.com/Manual/AssetBundles-Manager.html), which makes it easier to work with AssetBundles from the editor.
 
+## Commands
+* Build 
+** Builds all (editor) defined asset bundles for the current platform to `./AssetBundles` directory (local to the the project directory).
+** Uploads will be versioned based on the version in the `./bundle.json` file.
+* Upload
+** Uploads versioned asset bundles to configured S3 bucket.
+* Delete
+** Removes all bundles from `./AssetBundles` directory.
+* Install
+** Downloads all asset bundles defined in `./bundle.json`, saves them to `./AssetBundles`, and loaEds them.
+* Reload
+** Calls Delete and Install.
+
+## `bundle.json`
+
+Configuration file for specifying the asset bundle dependencies of the existing project, as well as the version for asset bundles exported from the project.
+
+Example:
+    {
+      "version": "1.0.0",
+      "dependencies": {
+        "mill-valley-trees": "http://s3.amazonaws.com/timewalkorg/mill-valley-trees-2.1.0.zip"
+      }
+    }
+
 # Links
-https://unity3d.com/learn/tutorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
+https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
 https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
