@@ -40,14 +40,14 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 
 ## Commands
 * Build 
-  * Builds all (editor) defined asset bundles for the current platform to `./AssetBundles` directory (local to the the project directory).
+  * Builds all (editor) defined asset bundles for the current platform to `./Assets/External` directory (local to the the project directory).
   * Uploads will be versioned based on the version in the `./bundle.json` file.
 * Upload
   * Uploads versioned asset bundles to configured S3 bucket.
 * Delete
-  * Removes all bundles from `./AssetBundles` directory.
+  * Removes all bundles from `./Assets/External` directory.
 * Install
-  * Downloads all asset bundles defined in `./bundle.json`, saves them to `./AssetBundles`, and loaEds them.
+  * Downloads all asset bundles defined in `./bundle.json`, saves them to `./Assets/External`, and loads them.
 * Reload
   * Calls Delete and Install.
 
