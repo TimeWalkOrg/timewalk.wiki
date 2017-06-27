@@ -66,7 +66,7 @@ Example:
 
 # Links
 
-* https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.GetAssetBundle.html
+* https://docs.unity3d.com/Manual/UnityWebRequest-DownloadingAssetBundle.html
 * http://evanxmerz.com/?p=190
 * http://minhhh.github.io/posts/unity-asset-bundle
 * https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
