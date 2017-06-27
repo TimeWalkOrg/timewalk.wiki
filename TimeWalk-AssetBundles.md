@@ -66,6 +66,7 @@ Example:
 
 # Links
 
+* https://gist.github.com/yaeda/5410868
 * https://blog.redbluegames.com/guide-to-extending-unity-editors-menus-b2de47a746db
 * https://docs.unity3d.com/Manual/UnityWebRequest-DownloadingAssetBundle.html
 * http://evanxmerz.com/?p=190
