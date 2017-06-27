@@ -53,7 +53,7 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 
 ## `bundle.json`
 
-Configuration file for specifying the asset bundle dependencies of the existing project, as well as the version for asset bundles exported from the project.
+Checked in configuration file (in project root directory) used for specifying the asset bundle dependencies of the project, as well as the version for asset bundles exported from the project.
 
 Example:
 
@@ -65,5 +65,7 @@ Example:
     }
 
 # Links
+http://evanxmerz.com/?p=190
+http://minhhh.github.io/posts/unity-asset-bundle
 https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
 https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
