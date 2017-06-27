@@ -40,22 +40,23 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 
 ## Commands
 * Build 
-** Builds all (editor) defined asset bundles for the current platform to `./AssetBundles` directory (local to the the project directory).
-** Uploads will be versioned based on the version in the `./bundle.json` file.
+  * Builds all (editor) defined asset bundles for the current platform to `./AssetBundles` directory (local to the the project directory).
+  * Uploads will be versioned based on the version in the `./bundle.json` file.
 * Upload
-** Uploads versioned asset bundles to configured S3 bucket.
+  * Uploads versioned asset bundles to configured S3 bucket.
 * Delete
-** Removes all bundles from `./AssetBundles` directory.
+  * Removes all bundles from `./AssetBundles` directory.
 * Install
-** Downloads all asset bundles defined in `./bundle.json`, saves them to `./AssetBundles`, and loaEds them.
+  * Downloads all asset bundles defined in `./bundle.json`, saves them to `./AssetBundles`, and loaEds them.
 * Reload
-** Calls Delete and Install.
+  * Calls Delete and Install.
 
 ## `bundle.json`
 
 Configuration file for specifying the asset bundle dependencies of the existing project, as well as the version for asset bundles exported from the project.
 
 Example:
+
     {
       "version": "1.0.0",
       "dependencies": {
