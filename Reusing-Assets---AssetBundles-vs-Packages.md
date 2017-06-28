@@ -1,3 +1,10 @@
+---
+# TLDR
+* AssetBundles are portable and useful for dynamic loading, but Unity doesn't provide good infrastructure for them out-of-the-box and they can't support script assets.
+* Asset Packages can support scripts but they can't be used for dynamic loading, and eventhough they support scripts, Cloud Builds will not compile them appropriately if they are loaded in a pre-build step (one-shot compile step).
+* It doesn't seem like we can leverage Unity Cloud builds since they don't support scripts that aren't pre-compiled or checked into the project, and we need the ability to support scripts specific to each component of our architecture (platform, locations, models).
+---
+
 # Overview
 
 [AssetBundles](https://docs.unity3d.com/Manual/AssetBundlesIntro.html) are packages of Unity assets (models, textures, scripts, etc) that are portable between projects (ie. built/exported from one project and imported into another). Bundles can be imported within the editor, at build time, or even [downloaded dynamically via script](https://docs.unity3d.com/500/Documentation/Manual/DownloadingAssetBundles.html).
