@@ -31,7 +31,7 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 * Integration with S3/CloudFront.
 
 # Proposal - External Asset Manager
-* Update: Turns out AssetBundles can't have scripts that aren't compiled into the main project. Maybe consider using zip files or maybe Asset Packages?
+* Update: Turns out AssetBundles can't have scripts that aren't compiled into the main project. Maybe consider using zip files or maybe [Asset Packages](https://docs.unity3d.com/ScriptReference/AssetDatabase.ExportPackage.html)?
 * External Asset Manager (EAM) - Unity Editor script to read a bundle config file (probably [JSON-based](https://docs.unity3d.com/Manual/JSONSerialization.html), and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
 * Editor scripts can be run from the UI as well as the command line, but more importantly they can easily integrate with Unity Cloud builds (see [PostProcessBuildAttribute](https://docs.unity3d.com/ScriptReference/Callbacks.PostProcessBuildAttribute.html) or [IPreprocessBuild](https://docs.unity3d.com/ScriptReference/Build.IPreprocessBuild.html)). 
 * The EAM doesn't specify how AssetBundles are built or hosted, but it is easy to configure Cloud Build to build asset bundles in addition to the player. AssetBundles should curated with the editor however. 
