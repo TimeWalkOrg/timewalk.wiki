@@ -30,8 +30,8 @@ Further, any AssetBundles loaded at runtime need to be publicly accessible, whic
 * Surface the external bundles in the editor somehow (so users don't have to find and navigate to config file), maybe allow the user to modify the config from editor.
 * Integration with S3/CloudFront.
 
-# Proposal - External Asset Manager
-* Update: Turns out AssetBundles can't have scripts that aren't compiled into the main project. Maybe consider using zip files or maybe [Asset Packages](https://docs.unity3d.com/ScriptReference/AssetDatabase.ExportPackage.html)?
+# Option - External Asset Manager
+* Update: Turns out AssetBundles can't have scripts that aren't compiled into the main project.
 * External Asset Manager (EAM) - Unity Editor script to read a bundle config file (probably [JSON-based](https://docs.unity3d.com/Manual/JSONSerialization.html), and download the referenced AssetBundles to a project folder that is NOT part of version control (maybe StreamingAssets)
 * Editor scripts can be run from the UI as well as the command line, but more importantly they can easily integrate with Unity Cloud builds (see [PostProcessBuildAttribute](https://docs.unity3d.com/ScriptReference/Callbacks.PostProcessBuildAttribute.html) or [IPreprocessBuild](https://docs.unity3d.com/ScriptReference/Build.IPreprocessBuild.html)). 
 * The EAM doesn't specify how AssetBundles are built or hosted, but it is easy to configure Cloud Build to build asset bundles in addition to the player. AssetBundles should curated with the editor however. 
@@ -64,6 +64,35 @@ Example:
         "mill-valley-trees": "http://s3.amazonaws.com/timewalkorg/mill-valley-trees-v3.zip"
       }
     }
+
+# Option - External Package Manager
+
+Update: Cloud Build doesn't support downloaded scripts at build time since there is only a single compile step (downloaded scripts wouldn't be compiled. 
+
+Since AssetBundles don't support scripts, we will need a different mechanism to support asset sharing between projects. Unity supports packages natively, and even uses them for its asset store. Further, the scripting API supports programmatic import and export of packages.
+
+[AssetDatabase.ExportPackage](https://docs.unity3d.com/ScriptReference/AssetDatabase.ExportPackage.html)
+[AssetDatabase.ImportPackage](https://docs.unity3d.com/ScriptReference/AssetDatabase.ImportPackage.html)
+
+## Minimum Test
+
+1. Export test package with asset in External folder.
+1. Make sure ./Assets/External is git ignored
+1. Import test package in project
+1. Add test package dependency to scene.
+1. Add build dependency to download and import package (hardcoded for now).
+1. Checkin changes (but not the imported package assets since it is ignored)
+1. Verify that build succeeded.
+
+## Commands
+
+* Export
+  * Export all packages defined in `package.json` and upload them to S3
+* Install
+  * Download and import all packages from `package.json`
+* Delete
+  * Delete all packages in `./Assets/External`
+
 
 # Links
 
