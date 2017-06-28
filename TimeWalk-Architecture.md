@@ -83,3 +83,23 @@ Curated third-party asset bundles appropriate for certain time periods (assets t
 
 ## timewalk-site
 Or could just stick with square space for now…
+
+# TimeWalk Builds and Deployment
+
+Unity Cloud Builds are an ideal platform for integrating CI into a Unity project, but unfortunately it has some limitations that make it incompatible without our architectural goals (no support for external asset references that contain scripts). There may be ways around this Cloud Build issue (scripts as text and loaded programatically reflection) but they are too complex to try and tackle at this time. We could also setup an independent Unity build pipeline on EC2 or with Docker and a CI service, but that too is complex and risky at this point in time
+
+For now, we will use a streamlined but manual process for reusing assets between architectural components. For example, here are the steps to load a location in the platform: 
+1. git ignore ./Assets/External folder in all Unity project repos
+1. commit all changes to the location project (optionally tags a release)
+1. export the location project scene and assets as an asset package with known folder structure (eg. ./Assets/External/foo), and upload it to a publicly available location (S3 or Dropbox)
+1. [on platform dev box] download the location package 
+1. import location package in platform project
+1. assets from location package should now be present in ./Assets/External/foo, though not checked in since entire folder is git ignored
+1. Add dependencies to new location assets
+1. checkin changes and build platform
+
+The main challenge with this workflow is keeping track of which packages have been imported, so we will be building some minor tooling to import packages from a config file that is checked into source. Thus, instead of importing package directly we would parse the config file, download the referenced packages, and then import them.
+
+See https://github.com/TimeWalkOrg/timewalk/wiki/Reusing-Assets---AssetBundles-vs-Packages for more info.
+
+
