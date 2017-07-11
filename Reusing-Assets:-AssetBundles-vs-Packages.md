@@ -123,3 +123,6 @@ Since AssetBundles don't support scripts, we will need a different mechanism to 
 * http://minhhh.github.io/posts/unity-asset-bundle
 * https://unity3d.com/learn/t`utorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
 * https://docs.unity3d.com/ScriptReference/Networking.DownloadHandlerAssetBundle.html
+- https://unity3d.com/learn/tutorials/topics/best-practices/guide-assetbundles-and-resources
+- https://unity3d.com/learn/tutorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
+- https://github.com/mitmadness/AssetBundleCompiler
