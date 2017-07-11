@@ -13,9 +13,9 @@ The Unity based virtual world project and runtime. Provides common infrastructur
 - Distributed to end users
 - Built and maintained by TimeWalk core
 - Support for multiple platform targets
-- Streamed asset dependencies
-- Locations and their asset dependencies are streamed
-- Platform systems and assets might also be streamed
+- External asset dependencies
+  - Locations and their asset dependencies are managed in external repos
+  - Platform systems and assets might also be managed in external repos
 - Remote configuration driven, including available locations
 
 Components
@@ -29,32 +29,25 @@ Components
 Location specific Unity scene(s) containing references to all of the assets needed to power the experience. 
 
 - Managed by regional TimeWalk communities
-- Built and distributed as versioned asset bundle, downloaded and cached by platform
+- Built and distributed as versioned asset packages, downloaded and compiled as part of the TimeWalk platform build
 - Components 
 -   Point in time scenes
 -   Local weather
 -   Terrain
 -   Street/landscape features
 -   Buildings
--   May be streamed as individual asset bundles or as a group
--   Might include multimedia
+  -   May be streamed as individual asset bundles or as a group
+  -   Might include multimedia
 -   Location Multimedia
 -   Images, Videos, research reports, oral histories
 
 ## TimeWalk Assets
 
-Asset bundles allow us to abstract the different components of the architecture in order to support parallel development and dynamic app updates.
+Asset packages allow us to abstract the different components of the architecture in order to support parallel development and third-party assets.
 
-Reusable open source assets appropriate for different time periods will be checked into a repo under TimeWalkOrg and compiled as an asset bundle.
+Reusable open source assets appropriate for different time periods will be checked into a repo under TimeWalkOrg, compiled into an asset package, and hosted for incorporation in other TimeWalk components/projects.
 
-Third-party asset bundles can be used within locations/scenes, but are not part of the TimeWalk source code and are managed by a dedicated third-party asset pipeline (likely configuration driven).
- 
-- https://unity3d.com/learn/tutorials/topics/best-practices/guide-assetbundles-and-resources
-- https://unity3d.com/learn/tutorials/temas/best-practices/assetbundle-usage-patterns?playlist=30089
-- https://github.com/mitmadness/AssetBundleCompiler
-
-
-Curated third-party asset bundles appropriate for certain time periods (assets themselves are not checked in).
+Third-party asset packages can be used within locations/scenes, but are not part of the TimeWalk source code and are managed by dedicated third-party asset repos. There could also be multiple curated third-party asset packages appropriate for certain time periods (assets themselves are not checked in) that could be made available to different TimeWalk locations.
  
 # TimeWalk Repos
  
@@ -63,13 +56,12 @@ Curated third-party asset bundles appropriate for certain time periods (assets t
 - CI builds will create release candidates for distribution
 - Issue tracker for TimeWalk as a whole
 ## location-_[location name]_
-- Ex. mill-valley-ca
+- Ex. `location-mill-valley-ca`
 - Location project repo
 -   Scenes, assets, asset references required for a given location
-## assets-_[asset bundle name]_
-- One or more assets published as asset bundle via CI.
-- Worst case we will need to do this manually in editor!
-- Could be checked in directly or curated list of assets that are aggregated and published as asset bundle.
+## package-_[asset package name]_
+- Ex. `package-mill-valley-cars`
+- A Unity project containing one or more assets that are exported and hosted remotely.
 
 ## timewalk-builder
 - (Only needed if we use external CI service)
@@ -86,9 +78,10 @@ Or could just stick with square space for now…
 
 # TimeWalk Builds and Deployment
 
-Unity Cloud Builds are an ideal platform for integrating CI into a Unity project, but unfortunately it has some limitations that make it incompatible without our architectural goals (no support for external asset references that contain scripts). There may be ways around this Cloud Build issue (scripts as text and loaded programatically reflection) but they are too complex to try and tackle at this time. We could also setup an independent Unity build pipeline on EC2 or with Docker and a CI service, but that too is complex and risky at this point in time
+Unity Cloud Builds are an ideal platform for integrating CI into a Unity project, but unfortunately it has some limitations that make it incompatible without our architectural goals (no support for external asset references that contain scripts). There may be ways around this Cloud Build issue (scripts as text and loaded programatically via reflection) but they are too complex to try and tackle at this time. We could also setup an independent Unity build pipeline on EC2 or with Docker and a CI service, but that too is complex and risky at this point in time
 
-For now, we will use a streamlined but manual process for reusing assets between architectural components. For example, here are the steps to load a location in the platform: 
+## Manual Asset Reuse
+For now, we will use a streamlined, but manual, process for reusing assets between architectural components. For example, here are the steps to load a location in the platform: 
 1. git ignore ./Assets/External folder in all Unity project repos
 1. commit all changes to the location project (optionally tags a release)
 1. export the location project scene and assets as an asset package with known folder structure (eg. ./Assets/External/foo), and upload it to a publicly available location (S3 or Dropbox)
@@ -98,8 +91,10 @@ For now, we will use a streamlined but manual process for reusing assets between
 1. Add dependencies to new location assets
 1. checkin changes and build platform
 
-The main challenge with this workflow is keeping track of which packages have been imported, so we will be building some minor tooling to import packages from a config file that is checked into source. Thus, instead of importing package directly we would parse the config file, download the referenced packages, and then import them.
+## External Package Manager
+The main challenge with this workflow is keeping track of which packages have been imported, so we have a built a simple editor extension, (External Package Manager)[https://github.com/TimeWalkOrg/external-package-manager], to help bulk import/export packages as specified in a config file that is checked into source. Thus, instead of importing package directly we would parse the config file, download the referenced packages, and then import them.
 
+## Asset Bundles vs Asset Packages
 See https://github.com/TimeWalkOrg/timewalk/wiki/Reusing-Assets---AssetBundles-vs-Packages for more info.
 
 
