@@ -73,7 +73,7 @@ Third-party asset packages can be used within locations/scenes, but are not part
 - Will likely require Unity3d dependency and license file somehow
 - Not clear if cloud build will support the use case.
 
-## timewalk-site
+## timewalk-website
 Or could just stick with square space for now…
 
 # TimeWalk Builds and Deployment
