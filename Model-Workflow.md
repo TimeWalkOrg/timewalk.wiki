@@ -1,3 +1,4 @@
+
 # Goals
 
 The model workflow should be easy for students/users to execute on their own and make it easier to integrate their work into the world. The workflow doesn't detail how to create the model itself, but the steps users should follow to load and validate their models in TimeWalk.
@@ -20,5 +21,5 @@ The general approach is to load the model in a minimal "layout" project, which w
 1. TimeWalk team loads the package in the official project, leveraging the position coordinates from the layout scene. (We should consider automating this process to make it repeatable.)
 
 # Links 
-https://docs.unity3d.com/Manual/HOWTO-ImportObjectSketchUp.html
-https://docs.unity3d.com/Manual/HOWTO-ArtAssetBestPracticeGuide.html
+* https://docs.unity3d.com/Manual/HOWTO-ImportObjectSketchUp.html
+* https://docs.unity3d.com/Manual/HOWTO-ArtAssetBestPracticeGuide.html
