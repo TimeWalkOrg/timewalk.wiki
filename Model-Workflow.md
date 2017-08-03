@@ -23,3 +23,4 @@ The general approach is to load the model in a minimal "layout" project, which w
 # Links 
 * https://docs.unity3d.com/Manual/HOWTO-ImportObjectSketchUp.html
 * https://docs.unity3d.com/Manual/HOWTO-ArtAssetBestPracticeGuide.html
+* https://docs.google.com/document/d/1ymlj-FWEAreFaDb0hsCdQBiL7bpi7GMh1_eTa4zXsk4/edit
