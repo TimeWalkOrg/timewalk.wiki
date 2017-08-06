@@ -1,4 +1,4 @@
-
+<!--- Add comment using HTML comment syntax --->
 # Goals
 
 The model workflow should be easy for students/users to execute on their own and make it easier to integrate their work into the world. The workflow doesn't detail how to create the model itself, but the steps users should follow to load and validate their models in TimeWalk.
