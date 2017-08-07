@@ -5,7 +5,7 @@
 1. Streamline the process of creating content that can be incorporated into TimeWalk locations, including 3d models, animations, and research reports.
 1. Provide an immersive and interactive virtual world, available on multiple target platforms.
 
-# Components
+# Architectural Components
 
 ## TimeWalk Platform
 
@@ -21,9 +21,13 @@ The Unity based virtual world project and runtime. Provides common infrastructur
 
 Components
 - Main Title Screen
-- HUD
+- TimeWalk UI (HUD)
 - Location navigation and loading
-- Atmosphere/regional weather/time of day
+- Model annotation system
+- Atmosphere/weather/time of day
+- Animations
+- Multimedia
+- Web view component
 
 ## TimeWalk Locations
 
